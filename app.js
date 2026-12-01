@@ -3,6 +3,8 @@
 function skolKlar(pct) {
   try { if (window.skolappar && skolappar.event) skolappar.event('round_done', Math.max(0, Math.min(100, Math.round(pct)))); } catch (e) {}
 }
+function skolStart() { try { window.skolappar?.event('round_start'); } catch (e) {} }
+function skolNiva(n) { try { window.skolappar?.event('level', Math.max(1, Math.min(50, Math.round(n)))); } catch (e) {} }
 
 const LEVELS = [
   { kind: 'apple', start: { c: 0, r: 5, h: 'e' }, goal: { c: 2, r: 5 },
@@ -51,7 +53,9 @@ function isWater(c, r, lv) { return waterSet(lv || L()).indexOf(c + ',' + r) >= 
 function solid(c, r, lv) { return !inBounds(c, r) || isStone(c, r, lv) || isWater(c, r, lv); }
 
 function loadLevel(n) {
+  skolStart();
   level = ((n % LEVELS.length) + LEVELS.length) % LEVELS.length;
+  skolNiva(level + 1);
   program = []; preview = []; parts = [];
   running = false; runIdx = 0; stepT = 0; curStep = null;
   winT = 0; winAll = false; bumpT = 0; showHelp = false; pressBtn = null; hopZ = 0;
