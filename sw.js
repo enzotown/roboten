@@ -1,5 +1,5 @@
 // Offline-cache: appen fungerar efter första besöket, även utan nät.
-const CACHE = 'marre-roboten-v5';
+const CACHE = 'marre-roboten-v6';
 const ASSETS = ["sma-ljud.js", "app.js", "art.js", "art2.js", "art3.js", "engine.js", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "loop.js", "test.html"];
 
 self.addEventListener('install', (e) => {
